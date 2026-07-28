@@ -1,0 +1,10 @@
+requests
+beautifulsoup4
+tqdm
+pandas
+scikit-learn
+torch
+torchvision
+transformers
+datasets
+pillow

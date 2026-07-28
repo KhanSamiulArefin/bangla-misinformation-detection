@@ -1,0 +1,47 @@
+(env) F:\New folder\rumorscanner_scraper>python baseline_classifier.py --in data/labeled_with_images.jsonl
+Loaded 2000 labeled examples.
+
+Class sizes before filtering:
+label
+ai_generated_edited     627
+false_context           431
+fabricated_quote        329
+old_media_reused        218
+fabricated_incident     177
+fabricated_photocard    154
+Name: count, dtype: int64 
+
+Final dataset size: 1936 examples across 6 classes.
+
+======================================================================
+BASELINE RESULTS (TF-IDF + Logistic Regression)
+======================================================================
+
+Train size: 1548, Test size: 388
+
+                      precision    recall  f1-score   support
+
+ ai_generated_edited       0.53      0.56      0.55       126
+ fabricated_incident       0.17      0.37      0.24        35
+fabricated_photocard       0.64      0.68      0.66        31
+    fabricated_quote       0.67      0.55      0.60        66
+       false_context       0.46      0.24      0.32        86
+    old_media_reused       0.36      0.39      0.37        44
+
+            accuracy                           0.46       388
+           macro avg       0.47      0.46      0.46       388
+        weighted avg       0.50      0.46      0.47       388
+
+Confusion matrix (rows=true, cols=predicted):
+                      ai_generated_edited  ...  old_media_reused
+ai_generated_edited                    71  ...                 6
+fabricated_incident                     8  ...                 6
+fabricated_photocard                    7  ...                 0
+fabricated_quote                       12  ...                 2
+false_context                          24  ...                16
+old_media_reused                       11  ...                17
+
+[6 rows x 6 columns]
+
+Use the weighted-avg F1 score above as your baseline number.
+Any deep learning model (BanglaBERT etc.) should be compared against this.
